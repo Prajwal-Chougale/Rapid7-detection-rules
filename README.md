@@ -9,3 +9,6 @@ Detection rule configuration and log analysis
 
 ### Tools used
 Rapid7 SIEM tool
+## 🛠️ Technologies Used
+![LEQL](https://img.shields.io/badge/LEQL-0078D4?style=for-the-badge&logo=rapid7&logoColor=white)
+![Rapid7](https://img.shields.io/badge/Rapid7-FF4D00?style=for-the-badge&logo=rapid7&logoColor=white)
