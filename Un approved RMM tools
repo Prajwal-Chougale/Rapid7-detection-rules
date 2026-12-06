@@ -1,1 +1,41 @@
+# Summary
+These are the list of RMM tools that a client has given for us so that they are considered as unexpected/unapproved RMM tools in their environment. 
+So we were given a task to create a detection rule based on these RMM tools. 
+If they are detected/ observed in any of the assets in the environment. So we need to flag and report that alert to the help desk. 
+I have worked on this complete like task from like designing the detection rule and analyzing the logs and evaluating the false positives and pushing the analytical query to the production.
 
+# Alert logic
+from(event_type = process_start_event)
+where(
+    process.name IIN [
+        "AnyDesk.exe",
+        "TeamViewer.exe",
+        "TeamViewer_Service.exe",
+        "AteraAgent.exe",
+        "ScreenConnect.ClientService.exe",
+        "SRManager.exe",
+        "SRService.exe",
+        "rustdesk.exe",
+        "GoToResolve.exe",
+        "ZA_Connect.exe",
+        "rutserv.exe",
+        "MeshAgent.exe",
+        "dwagent.exe"
+    ]
+    OR
+    process.exe_file.product_name IIN [
+        "AnyDesk",
+        "TeamViewer",
+        "Atera",
+        "ConnectWise Control",
+        "Splashtop",
+        "RustDesk",
+        "GoTo Resolve",
+        "Zoho Assist",
+        "Remote Utilities",
+        "MeshCentral",
+        "DWService"
+    ]
+)
+
+## Note: This is the only code part of it, rest is different conditions which we need to select in the R7 IDR tool to configure the alert.
